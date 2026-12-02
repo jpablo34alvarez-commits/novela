@@ -4,8 +4,8 @@
    ===================================================================== */
 
 // ---- Carpetas de imágenes ----
-const RUTA_FONDOS  = "assets/fondos/";
-const RUTA_SPRITES = "assets/sprites/";
+const RUTA_FONDOS  = "";
+const RUTA_SPRITES = "";
 
 // ---- Coleccionables (el id se usa en el campo "coleccionable" del guion) ----
 const COLECCIONABLES = {
@@ -202,7 +202,7 @@ document.addEventListener("keydown", e => {
 // ---------- Música ----------
 // Una canción por capítulo, según el FONDO de la escena. Pon tus archivos en assets/musica/
 // y cambia los nombres aquí. (Opcional: en una escena del guion puedes añadir  musica:"otra.mp3"  para forzar otra canción.)
-const RUTA_MUSICA = "assets/musica/";
+const RUTA_MUSICA = "";
 const MUSICA = {
   "fondo_cuarto_oscuro.jpg":          "musica_prologo.mp3",
   "fondo_colegio_infancia.jpg":       "musica_cap1.mp3",
