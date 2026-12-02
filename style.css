@@ -1,0 +1,120 @@
+/* ===== PALETA "SELFISH MACHINES" ===== */
+:root{
+  --negro:#07090c; --gris:#161b22; --gris-claro:#2a313b;
+  --blanco:#f3efe6;
+  --turquesa:#40E0D0;   /* acento principal */
+  --dorado:#FFD700;     /* bordes y detalles */
+  --dorado-suave:#cdb67a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+/* Fondo general de la página: pon aquí tu imagen de mariposas/estrellas */
+body{
+  display:grid;place-items:center;overflow:hidden;
+  background:
+    url("assets/ui/fondo_mariposas.jpg") center/cover no-repeat,
+    radial-gradient(circle at 30% 20%, #0f3a3f 0, transparent 45%),
+    radial-gradient(circle at 80% 80%, #3a2f0a 0, transparent 40%),
+    var(--negro);
+  font-family:"Crimson Pro",Georgia,serif;color:var(--blanco);
+}
+
+/* ===== ESCENARIO (vertical, como el mockup) ===== */
+.stage{
+  position:relative;overflow:hidden;container-type:inline-size;
+  height:100dvh;width:min(100vw,calc(100dvh*.62));
+  background:var(--negro);user-select:none;
+  box-shadow:0 0 60px rgba(64,224,208,.2);
+}
+.bg{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .5s}
+.bg.fade{opacity:0}
+.vineta{position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 12cqw 3cqw rgba(0,0,0,.85);z-index:5}
+
+/* ===== PERSONAJES ===== */
+.sprites{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sprite{position:absolute;bottom:0;height:76%;width:auto;max-width:58%;
+  object-fit:contain;object-position:bottom;transition:filter .3s,opacity .3s}
+.sprite.izq{left:1%} .sprite.der{right:1%}
+.sprite.oculto{display:none}
+.sprite.apagado{filter:brightness(.6) saturate(.8)}
+
+/* ===== ZONAS CALIENTES ===== */
+.hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hotspot{position:absolute;pointer-events:auto;cursor:pointer;border-radius:50%;
+  border:.4cqw dashed rgba(64,224,208,.0);animation:latido 2.4s ease-in-out infinite}
+.hotspot:hover,.hotspot.visto{border-color:var(--turquesa);background:rgba(64,224,208,.12)}
+.hotspot.visto{animation:none;border-style:solid;border-color:var(--dorado)}
+@keyframes latido{50%{border-color:rgba(64,224,208,.8)}}
+
+/* ===== BOTONES SUPERIORES ===== */
+.topbar{position:absolute;top:1.5cqw;right:2cqw;z-index:20;display:flex;gap:1.5cqw}
+.topbar button,.menu button{
+  font:600 3.2cqw "Josefin Sans",sans-serif;color:var(--blanco);cursor:pointer;
+  padding:1cqw 3cqw;border-radius:5cqw;border:.3cqw solid var(--dorado-suave);
+  background:linear-gradient(#1f4b4f,#0e2427);
+}
+.topbar button:hover,.menu button:hover{border-color:var(--turquesa);color:var(--turquesa)}
+
+/* ===== CAJA DE DIÁLOGO ===== */
+.ui{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;z-index:10;
+  display:flex;gap:2.5cqw;align-items:flex-end}
+.dialogo{position:relative;flex:1;min-height:36cqw;padding:7cqw 4cqw 4cqw;
+  background:rgba(14,20,28,.86);border:.4cqw solid var(--dorado-suave);border-radius:2cqw;
+  backdrop-filter:blur(2px);cursor:pointer}
+.nombre{position:absolute;top:-5cqw;left:50%;transform:translateX(-50%);
+  min-width:30cqw;text-align:center;padding:.6cqw 6cqw;
+  font:600 7cqw "Crimson Pro",serif;color:var(--dorado-suave);
+  background:var(--gris);border:.4cqw solid var(--dorado-suave);border-radius:5cqw}
+.nombre:empty{display:none}
+.texto{font-size:5.4cqw;line-height:1.3;max-height:48cqw;overflow:auto}
+.indicador{position:absolute;right:3cqw;bottom:1.5cqw;color:var(--turquesa);
+  font-size:5cqw;animation:rebote 1s infinite}
+.indicador.oculto{display:none}
+@keyframes rebote{50%{transform:translateY(1cqw)}}
+
+/* ===== BOTONES DE DECISIÓN ===== */
+.botones{display:flex;flex-direction:column;gap:2cqw;width:36cqw}
+.botones:empty{display:none}
+.botones button{
+  display:flex;align-items:center;gap:2cqw;text-align:center;justify-content:center;
+  padding:2cqw 2.5cqw;cursor:pointer;color:var(--blanco);
+  font:600 4.2cqw/1.15 "Josefin Sans",sans-serif;
+  background:linear-gradient(#27666a,#0f2c30);
+  border:.4cqw solid var(--dorado-suave);border-radius:6cqw;
+  animation:entra .3s both;
+}
+.botones button:hover{border-color:var(--turquesa);box-shadow:0 0 3cqw rgba(64,224,208,.5)}
+.botones button .ico{font-size:7cqw}
+.botones button.hecho{opacity:.6;border-color:var(--dorado)}
+@keyframes entra{from{opacity:0;transform:translateX(3cqw)}}
+/* Cuando no hay botones, la caja ocupa todo el ancho (ya lo hace flex:1) */
+
+/* ===== MENSAJE FINAL ===== */
+.mensaje-final{position:absolute;inset:0;z-index:9;display:grid;place-items:center;
+  padding:10cqw 8cqw 45cqw;text-align:center;background:rgba(0,0,0,.45);cursor:pointer}
+.mensaje-final p{font-size:6.4cqw;line-height:1.35;color:var(--blanco);
+  text-shadow:0 0 3cqw var(--turquesa),0 .3cqw 1cqw #000}
+.oculto{display:none!important}
+
+/* ===== COLECCIONABLE / TOAST ===== */
+.coleccionable{position:absolute;top:12cqw;left:50%;transform:translateX(-50%);z-index:30;
+  width:86%;padding:3cqw 4cqw;text-align:center;background:rgba(7,9,12,.92);
+  border:.5cqw solid var(--dorado);border-radius:3cqw;box-shadow:0 0 5cqw rgba(255,215,0,.4);
+  animation:entra .5s both;font-size:4.2cqw}
+.coleccionable strong{display:block;color:var(--dorado);font-size:5cqw;margin-bottom:1cqw}
+.toast{position:absolute;top:12cqw;left:50%;transform:translateX(-50%);z-index:40;
+  padding:2cqw 5cqw;border-radius:5cqw;background:var(--turquesa);color:#04201e;
+  font:600 3.8cqw "Josefin Sans",sans-serif}
+
+/* ===== MENÚ ===== */
+.menu{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.8)}
+.menu-panel{width:82%;padding:6cqw;text-align:center;display:flex;flex-direction:column;gap:3cqw;
+  background:var(--gris);border:.4cqw solid var(--dorado-suave);border-radius:3cqw}
+.menu-panel h2{font-size:6.4cqw;color:var(--dorado-suave)}
+.menu-panel h3{font-size:5cqw;color:var(--turquesa);margin-top:2cqw}
+.menu-panel li{list-style:none;font-size:4.2cqw;margin-top:1cqw}
+.menu-panel .vacio{opacity:.5}
+
+button:focus-visible,.hotspot:focus-visible{outline:.6cqw solid var(--turquesa);outline-offset:.4cqw}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

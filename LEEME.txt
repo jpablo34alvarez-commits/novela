@@ -1,0 +1,8 @@
+assets/fondos/   fondo_cuarto_oscuro.jpg, fondo_colegio_infancia.jpg, fondo_pupuseria_noche.jpg,
+                 fondo_puente_tormenta.jpg, fondo_cielo_turquesa_dorado.jpg
+assets/sprites/  sprite_andre_normal.png, sprite_andre_risa.png, sprite_andre_duda.png, sprite_andre_sorpresa.png,
+                 sprite_jp_broma.png, sprite_jp_sincero.png, sprite_jp_nostalgico.png, sprite_jp_serio.png
+                 (PNG con fondo transparente, cuerpo de pie, recortado abajo)
+assets/ui/       fondo_mariposas.jpg  (fondo general de la página, opcional)
+assets/musica/   musica_prologo.mp3, musica_cap1.mp3, musica_cap2.mp3, musica_cap3.mp3, musica_cap4.mp3
+                 (los nombres se pueden cambiar en script.js, objeto MUSICA)

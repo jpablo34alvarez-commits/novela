@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Even When I'm Not With You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ESCENARIO: todo el juego vive aquí dentro -->
+  <main id="stage" class="stage">
+    <div id="bg" class="bg"></div>                    <!-- Fondo cambiante -->
+    <div id="sprites" class="sprites">                <!-- Personajes (1 o 2) -->
+      <img id="spriteIzq" class="sprite izq" alt="">
+      <img id="spriteDer" class="sprite der" alt="">
+    </div>
+    <div id="hotspots" class="hotspots"></div>        <!-- Zonas calientes (Cap. 2) -->
+    <div class="vineta"></div>
+
+    <!-- Botones superiores -->
+    <nav class="topbar">
+      <button id="btnMusica" title="Música">🔊</button>
+      <button id="btnSave">Save</button>
+      <button id="btnLoad">Load</button>
+      <button id="btnMenu">Menu</button>
+    </nav>
+
+    <!-- Mensaje final centrado -->
+    <div id="mensajeFinal" class="mensaje-final oculto"><p id="mensajeFinalTexto"></p></div>
+
+    <!-- Caja de diálogo + botones -->
+    <section id="ui" class="ui">
+      <div id="dialogo" class="dialogo">
+        <div id="nombre" class="nombre"></div>
+        <p id="texto" class="texto"></p>
+        <span id="indicador" class="indicador">▾</span>
+      </div>
+      <div id="botones" class="botones"></div>        <!-- Decisiones / interacción -->
+    </section>
+
+    <!-- Coleccionable desbloqueado -->
+    <div id="coleccionable" class="coleccionable oculto">
+      <strong id="colTitulo"></strong><span id="colTexto"></span>
+    </div>
+
+    <!-- Menú -->
+    <div id="menu" class="menu oculto">
+      <div class="menu-panel">
+        <h2>Even When I'm Not With You</h2>
+        <button id="menuContinuar">Continuar</button>
+        <button id="menuReiniciar">Volver a empezar</button>
+        <h3>Coleccionables</h3>
+        <ul id="listaColeccionables"></ul>
+      </div>
+    </div>
+
+    <div id="toast" class="toast oculto"></div>
+  </main>
+
+  <script src="guion.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
